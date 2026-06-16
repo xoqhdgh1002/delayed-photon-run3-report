@@ -1,0 +1,37 @@
+{
+ "n_files": 11,
+ "n_baseline": 345,
+ "time_split_ns": 0.5,
+ "met_split_GeV": 150.0,
+ "met_lo": 80.0,
+ "A_lowt_lowmet": 287,
+ "D_hight_lowmet": 8,
+ "R_delayed_frac": 0.02787,
+ "R_err": 0.00999,
+ "bins": [
+  {
+   "met_lo": 150,
+   "met_hi": 250,
+   "B": 42,
+   "C_obs": 0,
+   "SR_pred": 1.171,
+   "SR_pred_err": 0.457
+  },
+  {
+   "met_lo": 250,
+   "met_hi": 400,
+   "B": 6,
+   "C_obs": 0,
+   "SR_pred": 0.167,
+   "SR_pred_err": 0.091
+  },
+  {
+   "met_lo": 400,
+   "met_hi": -1,
+   "B": 2,
+   "C_obs": 0,
+   "SR_pred": 0.056,
+   "SR_pred_err": 0.044
+  }
+ ]
+}

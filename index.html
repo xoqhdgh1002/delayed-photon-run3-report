@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Delayed Photon (GMSB) — Run 3 2024 · 대시보드</title>
+<link rel="stylesheet" href="report.css">
+<style>
+.live{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px 20px;margin-bottom:22px}
+.live h2{font-size:15px;margin:0 0 12px;color:var(--acc);border:0;padding:0}
+.phases{display:flex;flex-direction:column;gap:14px}
+.ph{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px 20px;border-left:4px solid var(--ok)}
+.ph h3{margin:0;font-size:15px;display:flex;align-items:center;gap:10px}
+.chip{font-size:11px;padding:2px 9px;border-radius:20px;font-weight:700;background:#1c3325;color:var(--ok)}
+.ph ul{margin:10px 0 2px;padding-left:18px;font-size:13.2px;line-height:1.75}
+.navcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;font-size:13px}
+.navcards a{color:#e6edf3;text-decoration:none;background:#21262d;border:1px solid var(--bd);border-radius:8px;padding:10px 12px}
+.navcards a b{color:#58a6ff}.navcards a span{color:var(--dim);font-size:11.5px}
+</style>
+</head>
+<body>
+<h1>🔭 Delayed Photon (GMSB) — Run 3 2024, limit까지</h1>
+<div class="sub">long-lived χ̃₁⁰ → 지연 photon + gravitino · <b style="color:#3fb950">2024 데이터(110 fb⁻¹ scope, 13.6 TeV)</b> · EXO-24-023과 같은 물리, <b>새 Run 3 전략</b> · timing via FWLite/MiniAOD · 데이터주도 ABCD · <code>~/DelayedPhotonRun3</code></div>
+
+<div class="kpi">
+  <div class="k"><div class="v">−0.6 ns</div><div class="l">실 2024 photon seed-time peak (보정)</div></div>
+  <div class="k"><div class="v">0.028 ± 0.010</div><div class="l">측정 R = delayed/prompt (D/A)</div></div>
+  <div class="k"><div class="v">0.26 fb</div><div class="l">model-indep σ<sub>vis</sub> 95%CL UL (고MET)</div></div>
+  <div class="k"><div class="v">21 / 88</div><div class="l">GMSB (Λ,cτ) 배제 (interim 신호모델)</div></div>
+</div>
+
+<div class="live" style="border-color:#1f6feb">
+  <h2>📚 파트별 상세 리포트</h2>
+  <div class="navcards">
+    <a href="01_strategy.html"><b>1 · 전략 &amp; Run2 참고</b><br><span>cern-sso CADI · timing 난제 · 신전략</span></a>
+    <a href="02_samples.html"><b>2 · 샘플 &amp; timing 경로</b><br><span>2024 EGamma · golden · FWLite/MiniAOD/xrdcp</span></a>
+    <a href="03_timing.html"><b>3 · Timing ntuple</b><br><span>seed time 추출 · 실데이터 분포</span></a>
+    <a href="04_abcd.html"><b>4 · 데이터주도 ABCD</b><br><span>time×MET · C=B·D/A · blind SR</span></a>
+    <a href="05_limits.html"><b>5 · Datacard &amp; Limit</b><br><span>model-indep σ_vis UL · 88 GMSB</span></a>
+    <a href="06_results.html"><b style="color:#3fb950">6 · 결과 &amp; 신호 전략</b><br><span>exclusion · Run3 신호 생산 경로</span></a>
+  </div>
+</div>
+
+<div class="live"><h2>📊 핵심 플롯</h2>
+<div style="font-size:13px;line-height:1.9">
+<a style="color:#58a6ff;font-weight:700" href="plots/timing.png">⭐ 실 2024 photon seed-time 분포</a> ·
+<a style="color:#58a6ff" href="plots/abcd.png">ABCD 평면 (측정값)</a> ·
+<a style="color:#58a6ff" href="plots/limit_modelindep.png">model-indep σ_vis UL</a> ·
+<a style="color:#3fb950;font-weight:700" href="plots/exclusion_gmsb.png">🆚 GMSB (Λ,cτ) exclusion</a>
+<div style="color:#8b949e;font-size:12px">실데이터 측정: 2024C EGamma0 MiniAOD 11파일·658,797 evt → 345 baseline γ (L<sub>proc</sub>≈0.0335 fb⁻¹). 배경 정규화를 full 110 fb⁻¹로 투영(R·shape는 실측, R 불확실성 36%를 lnN 전파).</div>
+</div></div>
+
+<div class="phases">
+
+<div class="ph"><h3>Phase 0 · cern-sso 조사 &amp; Run 3 전략 <span class="chip">완료</span> <a href="01_strategy.html" style="color:#58a6ff;font-size:12px;font-weight:400;margin-left:auto">상세 →</a></h3><ul>
+<li><b>cern-sso CADI</b>: EXO-24-023 "Search for long-lived particles with delayed photons", AN-2021/168, <b>dataset = Run 2 only</b> → Run 3 라인·신호 미존재 확인</li>
+<li>주제 유지(지연광자 timing), <b>전략 재설계</b>: Run 2의 razor Tuplizer→DNN→ABCD를 그대로 복제하지 않음. <b>기존 로컬 DP Run2 코드 미참조</b></li>
+<li>2024 데이터만 사용 (golden 110 fb⁻¹, 13.6 TeV)</li></ul></div>
+
+<div class="ph"><h3>Phase 1 · Timing 접근 경로 <span class="chip">완료</span> <a href="02_samples.html" style="color:#58a6ff;font-size:12px;font-weight:400;margin-left:auto">상세 →</a></h3><ul>
+<li>난제: photon ECAL <b>seed time이 NanoAODv15에 없음</b>(직접 브랜치 검사로 확인)</li>
+<li>신전략: 레거시 Tuplizer 대신 <b>경량 FWLite로 2024 MiniAOD에서 seed time 추출</b>(<code>slimmedPhotons</code>+<code>reducedEgamma:reducedEBRecHits</code>, CMSSW_14_0_19)</li>
+<li>MiniAOD가 KNU에 없음 → <b>xrdcp 스테이징</b>(VOMS proxy). 스트리밍 1.7 evt/s → 로컬 96 evt/s</li></ul></div>
+
+<div class="ph"><h3>Phase 2 · 2024 데이터 ntuplize <span class="chip">완료</span> <a href="03_timing.html" style="color:#58a6ff;font-size:12px;font-weight:400;margin-left:auto">상세 →</a></h3><ul>
+<li>2024C EGamma0 MiniAOD <b>11파일 xrdcp</b>(~39 GB) → FWLite ntuplize <b>658,797 evt 읽음 → 2,113 loose γ</b></li>
+<li>실 photon seed time: <b>prompt 피크 ≈ −0.6 ns(보정), std ≈ 0.7 ns</b> + delayed 꼬리 — 지연광자 판별자를 실 2024 데이터에서 측정</li></ul></div>
+
+<div class="ph"><h3>Phase 3 · 데이터주도 ABCD <span class="chip">완료</span> <a href="04_abcd.html" style="color:#58a6ff;font-size:12px;font-weight:400;margin-left:auto">상세 →</a></h3><ul>
+<li>2D 평면 = (seed time) × (PuppiMET), <code>C_pred = B·D/A</code>, 배경 MC 0개</li>
+<li>측정: <b>A=287 · D=8 · R=0.028±0.010</b> · 345 baseline γ · <b>SR blind (C_obs=0, 초과 없음)</b></li></ul></div>
+
+<div class="ph"><h3>Phase 4 · Datacard &amp; Limit <span class="chip">완료</span> <a href="05_limits.html" style="color:#58a6ff;font-size:12px;font-weight:400;margin-left:auto">상세 →</a></h3><ul>
+<li>배경 정규화 full 110 fb⁻¹ 투영(F≈3284), <b>R 불확실성 36%를 ABCD_R lnN로 정직 전파</b> + closure 5%</li>
+<li><b>model-indep σ_vis UL</b>: 고MET 빈 <b>0.26 fb</b> (신호 MC 불요) · <code>AsymptoticLimits --run blind</code></li></ul></div>
+
+<div class="ph"><h3>Phase 5 · GMSB 해석 &amp; 신호 전략 <span class="chip">완료</span> <a href="06_results.html" style="color:#58a6ff;font-size:12px;font-weight:400;margin-left:auto">상세 →</a></h3><ul>
+<li>신호 미생산 → <b>1원리 interim 모델</b>(σ(Λ)·acc(Λ)·decay-survival(cτ)·timing-fraction(cτ)): <b>GMSB 21/88 배제</b>(L100 cτ10–1000·L150 cτ10–1000·L200 cτ10–200)</li>
+<li>정공법: central <b>Run3Summer24 GMSB 생산 요청</b> → 데이터와 동일 FWLite ntuple</li>
+<li class="warn">현재 ~0.03 fb⁻¹ 처리(2024C의 0.42%) — 풀-lumi는 condor xrdcp 캠페인 필요(인프라 준비됨)</li></ul></div>
+
+</div>
+<div class="foot">실 2024 데이터 · FWLite/MiniAOD timing · 데이터주도 ABCD · cms-search-pipeline 엔진(데이터주도 변형) · EXO-24-023과 별개 신규 Run 3 분석</div>
+</body>
+</html>

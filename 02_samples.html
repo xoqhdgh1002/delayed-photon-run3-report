@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<title>2 · 샘플 & timing 경로 — Delayed Photon Run 3 2024</title>
+<link rel="stylesheet" href="report.css"></head><body>
+<nav class="crumb"><a href="index.html">대시보드</a><span class="sep">›</span>
+<a href="01_strategy.html">1 전략</a><span class="sep">·</span>
+<a href="02_samples.html" class="here">2 샘플/경로</a><span class="sep">·</span>
+<a href="03_timing.html">3 Timing</a><span class="sep">·</span>
+<a href="04_abcd.html">4 ABCD</a><span class="sep">·</span>
+<a href="05_limits.html">5 Limit</a><span class="sep">·</span>
+<a href="06_results.html">6 결과</a></nav>
+
+<h1>2 · 샘플 &amp; timing 접근 경로</h1>
+<div class="sub">2024 데이터, golden, 그리고 FWLite/MiniAOD/xrdcp timing 파이프라인.</div>
+
+<h2>데이터 (2024만)</h2>
+<table>
+<tr><th>항목</th><th>값</th></tr>
+<tr><td>PD / 캠페인</td><td>EGamma0/1, <code>MINIv6NANOv15</code> (NanoAOD) · MiniAOD parent <code>/EGamma0/Run2024C-MINIv6NANOv15-v1/MINIAOD</code></td></tr>
+<tr><td>golden / lumi</td><td><code>Cert_Collisions2024_378981_386951_Golden.json</code> · <b>110 fb⁻¹</b> (DP-2026-003, unc 1.6%)</td></tr>
+<tr><td>트리거</td><td><code>HLT_Photon200</code> (offline γ pT &gt; 225 GeV)</td></tr>
+<tr><td>로컬 가용</td><td>NanoAOD는 KNU /pnfs에 있음 (eras C–I); <b>MiniAOD는 로컬에 없음</b> → grid xrdcp</td></tr>
+</table>
+
+<h2>timing 접근: FWLite over MiniAOD</h2>
+<div class="card">
+NanoAOD엔 seed time이 없으므로, MiniAOD에서 <b>컴파일 없이 FWLite python</b>으로 직접 뽑는다:
+<pre>from DataFormats.FWLite import Events, Handle
+phoH = Handle("std::vector&lt;pat::Photon&gt;")
+ebH  = Handle("edm::SortedCollection&lt;EcalRecHit,edm::StrictWeakOrdering&lt;EcalRecHit&gt; &gt;")
+ev.getByLabel(("slimmedPhotons"), phoH)
+ev.getByLabel(("reducedEgamma","reducedEBRecHits"), ebH)   # ← load-bearing
+ebmap = {rh.detid().rawId(): rh.time() for rh in ebH.product()}
+raw = pho.superCluster().get().seed().get().seed().rawId()  # seed crystal DetId
+seed_time = ebmap[raw]                                        # ns, 보정됨</pre>
+릴리스 <code>CMSSW_14_0_19</code> (el9_amd64_gcc12), <code>PYTHONNOUSERSITE=1</code>. 정본: <code>skim/timing_ntuple.py</code>.
+</div>
+
+<div class="warnbox"><b>throughput 함정:</b> xrootd 글로벌 리다이렉터 스트리밍은 <b>~1.7 evt/s</b>(대서양 per-event rechit read, I/O 바운드). → MiniAOD를 <b>xrdcp로 로컬 스테이징</b> 후 읽으면 <b>~96 evt/s</b>. VOMS proxy(<code>btae</code>) 사용. DAS로 MiniAOD parent dataset 파일목록(2024C EGamma0 = 2599파일·157M evt·8.9 TB).</div>
+
+<h2>배경 / 신호</h2>
+<div class="card">
+<b>배경:</b> 데이터주도 2D ABCD → 배경 MC <b>불요</b>(로컬에 Z(νν)γ MC가 없는 문제 회피).<br>
+<b>신호:</b> Run 3 GMSB 미생산 → 헤드라인은 model-independent UL(신호 불요), GMSB 해석은 1원리 interim 모델(<a href="06_results.html" style="color:#58a6ff">Part 6</a>).
+</div>
+
+<div class="pgnav"><a href="01_strategy.html">← 1 전략</a><a href="03_timing.html">3 · Timing ntuple →</a></div>
+</body></html>

@@ -1,0 +1,48 @@
+{
+  "analysis": "Delayed Photon (GMSB) — Run 3 2024",
+  "topic": "Long-lived neutralino -> delayed photon + gravitino (GMSB), same physics as EXO-24-023 / AN-21-168, new strategy for Run 3.",
+  "ecm_TeV": 13.6,
+  "year": 2024,
+  "lumi_fb": 110.0,
+  "lumi_unc": 0.016,
+  "lumi_note": "2024 golden 110.11 +/- 1.77 fb-1 (DP-2026-003); EGamma0/1 RunC-I local at KNU.",
+  "lumi_processed_fb": 0.0335,
+  "lumi_processed_note": "Actually processed in this run: ~11 MiniAOD files of Run2024C EGamma0 (658,797 events read of the 157.4M-event dataset = 0.419%); x ~8 fb-1 era-C lumi => ~0.0335 fb-1. The measured ABCD ratio R=D/A and MET-bin shape are real; the limit cards scale the background NORMALISATION to the full lumi_fb (110 fb-1) for the projected sensitivity (scale factor ~3285). Full-lumi requires a condor xrdcp campaign.",
+  "golden_json": "/cvmfs/cms-griddata.cern.ch/cat/metadata/DC/Collisions24/latest/Cert_Collisions2024_378981_386951_Golden.json",
+  "data": {
+    "pd": "EGamma",
+    "miniaod_glob": "/pnfs/knu.ac.kr/data/cms/store/data/Run2024{era}/EGamma{n}/MINIAOD/*/*/*.root",
+    "nanoaod_glob": "/pnfs/knu.ac.kr/data/cms/store/data/Run2024{era}/EGamma{n}/NANOAOD/MINIv6NANOv15-v*/*/*.root",
+    "eras": ["C", "D", "E", "F", "G", "H", "I"]
+  },
+  "trigger": "HLT_Photon200",
+  "selection": {
+    "photon_pt_min": 225.0,
+    "photon_region": "EB (isScEtaEB, |eta_SC|<1.4442)",
+    "photon_id": "cutBased>=3 (tight) OR mvaID_WP90; pixelSeed==0; electronVeto==1",
+    "lepton_veto": "no loose mu (pt>10) or loose e (pt>10)",
+    "jet": "pt>30, |eta|<2.4, jetId tight, dR(jet,photon)>0.4",
+    "met_var": "PuppiMET_pt",
+    "minDphi_jet_met_min": 0.5
+  },
+  "abcd": {
+    "plane": "photon seed time [ns] (x)  vs  PuppiMET [GeV] (y)",
+    "time_split_ns": 0.5,
+    "met_split_GeV": 150.0,
+    "met_lo_GeV": 80.0,
+    "regions": {"A": "low-t low-MET (CR)", "B": "low-t high-MET", "C(SR)": "high-t high-MET", "D": "high-t low-MET"},
+    "prediction": "C_pred = B*D/A  (time & MET uncorrelated for prompt SM background)",
+    "met_bins_SR_GeV": [150, 250, 400, 100000],
+    "split_note": "time_split 0.5 ns sits ~1.5 sigma above the calibrated prompt peak (mean -0.6 ns, sigma 0.7 in 2024 data); delayed = seed time > 0.5 ns. Splits tuned to the limited statistics of the processed subset."
+  },
+  "signal_strategy": {
+    "run2": "GMSB FullSim anchors + FastSim scan, razor-tuplized to carry pho cluster time.",
+    "run3": "Not produced. Headline = model-independent UL (no signal MC). GMSB interpretation via first-principles interim model (signal_model.py): sigma(Lambda) x acceptance(Lambda) x timing-fraction(ctau). Action item: central Run3Summer24 GMSB request, then identical FWLite timing ntuple.",
+    "grid": {"Lambda_TeV": [100,150,200,250,300,350,400,450,500],
+             "ctau_cm": [10,50,100,200,400,600,800,1000,1200,10000]}
+  },
+  "paths": {
+    "scratch": "/d0/scratch/taebh/DelayedPhotonRun3",
+    "combine_src": "/u/user/taebh/Analysis/EXO_24_023/combine_review/impact_N_signal_injection_test/CMSSW_14_1_0_pre4/src"
+  }
+}

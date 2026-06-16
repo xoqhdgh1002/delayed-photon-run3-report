@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<title>3 · Timing ntuple — Delayed Photon Run 3 2024</title>
+<link rel="stylesheet" href="report.css"></head><body>
+<nav class="crumb"><a href="index.html">대시보드</a><span class="sep">›</span>
+<a href="01_strategy.html">1 전략</a><span class="sep">·</span>
+<a href="02_samples.html">2 샘플/경로</a><span class="sep">·</span>
+<a href="03_timing.html" class="here">3 Timing</a><span class="sep">·</span>
+<a href="04_abcd.html">4 ABCD</a><span class="sep">·</span>
+<a href="05_limits.html">5 Limit</a><span class="sep">·</span>
+<a href="06_results.html">6 결과</a></nav>
+
+<h1>3 · Timing ntuple — 실 2024 데이터</h1>
+<div class="sub">새 Run 3 전략의 핵심: 지연광자 판별자를 실 2024 데이터에서 측정.</div>
+
+<h2>처리</h2>
+<div class="kpi">
+  <div class="k"><div class="v">11</div><div class="l">MiniAOD 파일 xrdcp (~39 GB)</div></div>
+  <div class="k"><div class="v">658,797</div><div class="l">읽은 이벤트</div></div>
+  <div class="k"><div class="v">2,113</div><div class="l">loose γ (pT&gt;200, EB, MET&gt;80)</div></div>
+  <div class="k"><div class="v">~96 evt/s</div><div class="l">로컬 FWLite 처리율</div></div>
+</div>
+<div class="card">파이프라인: <code>xrdcp</code>(2024C EGamma0 MiniAOD) → <code>skim/timing_ntuple.py</code>(FWLite, 11 파일 병렬) → slim <code>.npz</code>(per-event leading-γ: pt·η·<b>seed time</b>·shower shape·PuppiMET·jets·veto). golden-JSON 필터 적용.</div>
+
+<h2>실 2024 photon seed-time 분포</h2>
+<div class="gal">
+<a href="plots/timing.png"><img src="plots/timing.png" alt="timing"><div class="cap">2024 EGamma data — leading-photon ECAL seed time (pT&gt;225, EB)</div></a>
+</div>
+<div class="note">
+<b>이것이 작동 증명이다.</b> 분포는 물리적으로 정확하다:
+<ul>
+<li><b>prompt 피크</b>가 약 <b>−0.6 ns</b>에 단일 봉우리(보정된 prompt 광자 시그니처; −0.5 ~ −0.85 ns 전역 시간 정렬 오프셋)</li>
+<li>폭 <b>std ≈ 0.7 ns</b> — 고-pT EB 광자의 실제 timing 분해능</li>
+<li><b>delayed 꼬리</b>가 <code>time split = 0.5 ns</code>를 넘어 1–2 ns까지 — 지연광자(신호-유사) 후보가 여기에 들어온다</li>
+</ul>
+즉, NanoAOD에 없는 판별자를 FWLite/MiniAOD로 <b>실 2024 데이터에서 복원</b>했고, 값이 쓰레기가 아니라 <b>보정된 실 timing</b>임을 분포가 보증한다.
+</div>
+
+<h2>검증 (FWLite 레시피)</h2>
+<div class="card">독립 검증: 첫 200 evt에서 EB seed-time 평균 −0.50 ns·중앙값 −0.51·std 0.52 ns·범위 [−2.0,+0.9] — 0 근처 단일 깨끗한 피크. <code>slimmedPhotons</code> + <code>reducedEgamma:reducedEBRecHits</code> + seed DetId 매칭으로 <code>EcalRecHit::time()</code> 취득(상세 <a href="02_samples.html" style="color:#58a6ff">Part 2</a>).</div>
+
+<div class="pgnav"><a href="02_samples.html">← 2 샘플/경로</a><a href="04_abcd.html">4 · 데이터주도 ABCD →</a></div>
+</body></html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<title>1 · 전략 & Run 2 참고 — Delayed Photon Run 3 2024</title>
+<link rel="stylesheet" href="report.css"></head><body>
+<nav class="crumb"><a href="index.html">대시보드</a><span class="sep">›</span>
+<a href="01_strategy.html" class="here">1 전략</a><span class="sep">·</span>
+<a href="02_samples.html">2 샘플/경로</a><span class="sep">·</span>
+<a href="03_timing.html">3 Timing</a><span class="sep">·</span>
+<a href="04_abcd.html">4 ABCD</a><span class="sep">·</span>
+<a href="05_limits.html">5 Limit</a><span class="sep">·</span>
+<a href="06_results.html">6 결과</a></nav>
+
+<h1>1 · 전략 &amp; Run 2 참고</h1>
+<div class="sub">주제는 그대로 지연광자(GMSB), 전략은 Run 3에 맞게 새로 설계.</div>
+
+<h2>Run 2 참고 (cern-sso로 취득)</h2>
+<div class="card">
+<b>cern-sso</b>로 CMS <b>CADI EXO-24-023</b>을 조회해 grounding:
+<ul>
+<li>제목 "Search for long-lived particles with delayed photons", note <b>CMS AN-2021/168</b>, proponent S. Dogra</li>
+<li>stage "Going to Preapproval", <b>dataset = Run 2 only</b> → <b>Run 3 라인·신호 MC가 아직 존재하지 않음</b>(사용자 지시 "시그널 미생산"과 일치)</li>
+<li>TWiki <code>DelayedPhotonFullRunIIAnalysis</code> (session 접근은 라이브 Keycloak 필요)</li>
+</ul>
+Run 2 분석 방식(razor Tuplizer over MiniAOD + per-year DNN photon ID + 2D ABCD(cluster time × t1MET) + GMSB FullSim/FastSim)을 <b>지식으로 참고</b>하되, <b>기존 로컬 Run 2 코드는 재사용하지 않음</b>.
+</div>
+
+<h2>Run 3 문제와 전략 결정</h2>
+<div class="warnbox"><b>핵심 난제:</b> 지연광자 판별자 = per-photon ECAL <b>seed time</b>인데, Run 3 <b>NanoAODv15에 photon seed time이 없다</b>(직접 브랜치 검사: <code>Photon_seedTime</code> 부재). 그래서 Run 3 분석은 먼저 <i>timing 접근</i>을 풀어야 한다.</div>
+
+<table>
+<tr><th>요소</th><th>Run 2 (EXO-24-023)</th><th>Run 3 (이 분석)</th></tr>
+<tr><td>timing</td><td>razor Tuplizer over MiniAOD (CMSSW_10_2_10)</td><td class="good">경량 <b>FWLite reader over 2024 MiniAOD</b> (컴파일 플러그인 불요)</td></tr>
+<tr><td>photon ID</td><td>per-year 전용 DNN</td><td>표준 Run 3 <b>EGM ID</b> + electron/pixel veto</td></tr>
+<tr><td>배경</td><td>2D ABCD (time × MET), 데이터주도</td><td>동일 <b>2D ABCD, 2024에 재튜닝</b> · 배경 MC 0개</td></tr>
+<tr><td>신호</td><td>GMSB FullSim+FastSim, tuplized</td><td class="warn"><b>미생산</b> → model-indep UL + interim 1원리 GMSB 모델</td></tr>
+<tr><td>트리거/objects</td><td>HLT(2γ/jets)</td><td>HLT_Photon200, offline γ pT&gt;225 (EB), PuppiMET</td></tr>
+</table>
+
+<div class="note">왜 ABCD를 유지하나: 데이터주도 ABCD는 <b>신호모델 독립적</b>이고 배경 MC가 필요 없다 → 로컬에 Z(νν)γ MC가 없는 문제를 통째로 회피. 한편 photon ID는 DNN 재학습을 피하고 POG 보정된 표준 ID로 <b>현대화</b>.</div>
+
+<div class="pgnav"><a href="index.html">← 대시보드</a><a href="02_samples.html">2 · 샘플 &amp; timing 경로 →</a></div>
+</body></html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<title>6 · 결과 & 신호 전략 — Delayed Photon Run 3 2024</title>
+<link rel="stylesheet" href="report.css"></head><body>
+<nav class="crumb"><a href="index.html">대시보드</a><span class="sep">›</span>
+<a href="01_strategy.html">1 전략</a><span class="sep">·</span>
+<a href="02_samples.html">2 샘플/경로</a><span class="sep">·</span>
+<a href="03_timing.html">3 Timing</a><span class="sep">·</span>
+<a href="04_abcd.html">4 ABCD</a><span class="sep">·</span>
+<a href="05_limits.html">5 Limit</a><span class="sep">·</span>
+<a href="06_results.html" class="here">6 결과</a></nav>
+
+<h1>6 · 결과 &amp; 신호 전략</h1>
+<div class="sub">GMSB (Λ,cτ) exclusion과 Run 3 신호 생산 경로.</div>
+
+<h2>GMSB (Λ, cτ) expected exclusion</h2>
+<div class="gal">
+<a href="plots/exclusion_gmsb.png"><img src="plots/exclusion_gmsb.png" alt="excl"><div class="cap">GMSB 지연광자 — Run 3 2024 expected exclusion (interim 신호모델)</div></a>
+</div>
+<div class="kpi">
+  <div class="k"><div class="v">21 / 88</div><div class="l">r₅₀ &lt; 1 배제 포인트</div></div>
+  <div class="k"><div class="v">Λ ≲ 240 TeV</div><div class="l">최대 배제 Λ (짧은 cτ)</div></div>
+  <div class="k"><div class="v">cτ ≲ 1000 cm</div><div class="l">저-Λ 배제 cτ 상한</div></div>
+</div>
+<table>
+<tr><th>Λ [TeV]</th><th class="n">cτ=10</th><th class="n">100</th><th class="n">200</th><th class="n">1000</th><th class="n">10000 cm</th></tr>
+<tr><td>100</td><td class="good n">0.029</td><td class="good n">0.04</td><td class="good n">0.071</td><td class="good n">0.32</td><td class="n">3.2</td></tr>
+<tr><td>150</td><td class="good n">0.086</td><td class="good n">0.12</td><td class="good n">0.21</td><td class="good n">0.96</td><td class="n">9.4</td></tr>
+<tr><td>200</td><td class="good n">0.32</td><td class="good n">0.44</td><td class="good n">0.78</td><td class="n">3.5</td><td class="n">35</td></tr>
+<tr><td>250</td><td class="n">1.4</td><td class="n">1.9</td><td class="n">3.5</td><td class="n">16</td><td class="n">150</td></tr>
+<tr><td>300</td><td class="n">6.5</td><td class="n">9</td><td class="n">16</td><td class="n">73</td><td class="n">710</td></tr>
+</table>
+<div class="note">expected 95% CL limit on σ/σ<sub>GMSB</sub> (median). r&lt;1이면 배제(녹색). 형태가 지연광자 물리와 일치: <b>저 Λ(높은 xsec) + 짧은–중간 cτ</b>에서 배제, <b>Λ↑(xsec↓)</b>·<b>cτ↑(ECAL 밖 붕괴로 효율↓)</b>면 reach 감소. 배경은 <b>실 2024 데이터 ABCD</b>, 신호는 interim 모델.</div>
+
+<h2>신호 전략: Run 2 → Run 3</h2>
+<div class="card">
+<b>Run 2:</b> GMSB FullSim anchors + FastSim scan, 각각 razor Tuplizer로 통과시켜 신호가 데이터와 같은 <code>pho cluster time</code>을 갖게 함. 효율 × <b>timing shape</b>(긴 cτ → 광자가 더 지연 → 고-time SR에 더 많이, 단 너무 긴 cτ는 광자가 acceptance 밖)이 SR yield를 결정.
+<br><br>
+<b>Run 3 (미생산):</b>
+<ol>
+<li><b>정공법 — central Run3Summer24 GMSB 요청</b>(FastSim scan + FullSim anchors), 이후 데이터와 <b>동일한 FWLite timing ntuple</b>로 통과 (신호·데이터가 같은 seed-time 정의 공유)</li>
+<li><b>interim(현재 사용) — 1원리 모델</b> <code>analysis/signal_model.py</code>: <code>S_SR = σ(Λ)·L·A(Λ)·g(cτ)·f_MET·f_time(cτ)</code>. σ(Λ)=공개 GMSB xsec(×1.10 for 13.6 TeV), A(Λ)=포화상승 acceptance, g(cτ)=ECAL 내 붕괴 생존, <b>f_time(cτ)=지연시간 가우시안의 split 위 꼬리</b>(지연광자 핸들 자체를 모델링, Run 2 tuple 복사 아님)</li>
+</ol>
+<b>핵심:</b> 헤드라인 <a href="05_limits.html" style="color:#58a6ff">model-independent UL</a>은 신호 부재와 무관(신호 불요). GMSB 배제는 그 위의 명시적·문서화된 해석 층이며, 신호 MC gap은 숨긴 가정이 아니라 <b>액션 아이템</b>이다.
+</div>
+
+<h2>요약 &amp; 한계</h2>
+<div class="card">
+<ul>
+<li>지연광자 판별자(seed time)를 <b>실 2024 데이터에서 FWLite/MiniAOD로 측정</b> — NanoAOD 부재를 우회한 새 Run 3 전략의 핵심을 실증</li>
+<li>데이터주도 ABCD로 배경 예측(R=0.028±0.010, SR blind, 초과 없음), model-indep σ_vis UL 0.26 fb</li>
+<li class="warn">현재 <b>~0.03 fb⁻¹</b>(2024C의 0.42%)만 처리 — <b>풀-110 fb⁻¹은 condor xrdcp 스테이징 캠페인</b>이 필요(인프라·정본 스크립트는 준비됨). R의 통계가 풀-lumi에서 크게 개선되어 ABCD_R 시스템이 작아짐</li>
+<li>다음: (a) 데이터 풀-lumi 스케일업, (b) central Run 3 GMSB 생산 요청, (c) e→γ/jet→γ fake 정밀 평가</li>
+</ul>
+</div>
+
+<div class="pgnav"><a href="05_limits.html">← 5 Limit</a><a href="index.html">대시보드 →</a></div>
+<div class="foot">실 2024 데이터 · FWLite/MiniAOD timing · 데이터주도 ABCD · model-indep + interim GMSB · <code>~/DelayedPhotonRun3</code></div>
+</body></html>

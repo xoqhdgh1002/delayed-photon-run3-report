@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<title>5 · Datacard & Limit — Delayed Photon Run 3 2024</title>
+<link rel="stylesheet" href="report.css"></head><body>
+<nav class="crumb"><a href="index.html">대시보드</a><span class="sep">›</span>
+<a href="01_strategy.html">1 전략</a><span class="sep">·</span>
+<a href="02_samples.html">2 샘플/경로</a><span class="sep">·</span>
+<a href="03_timing.html">3 Timing</a><span class="sep">·</span>
+<a href="04_abcd.html">4 ABCD</a><span class="sep">·</span>
+<a href="05_limits.html" class="here">5 Limit</a><span class="sep">·</span>
+<a href="06_results.html">6 결과</a></nav>
+
+<h1>5 · Datacard &amp; Limit</h1>
+<div class="sub">model-independent σ_vis UL (신호 MC 불요) + full-lumi 투영.</div>
+
+<h2>full-lumi 투영 (정직한 처리)</h2>
+<div class="warnbox">
+처리한 통계는 ~<b>0.0335 fb⁻¹</b>(2024C EGamma0의 0.42%)뿐이다. full 110 fb⁻¹ 감도를 위해 배경 <b>중심값</b>만 F≈3284로 스케일(B<sub>i</sub>는 rate → lumi 비례). 단, 측정된 R(±36%)을 <b>스케일된 Poisson의 가짜 정밀도로 대체하지 않고</b> <code>ABCD_R</code> lnN으로 전파한다. 즉 R과 MET-shape는 실측, 정규화만 투영.
+</div>
+<table>
+<tr><th>SR 빈 [GeV]</th><th class="n">full-lumi 배경</th><th class="n">N<sub>BSM</sub> UL</th><th class="n">σ<sub>vis</sub> UL [fb]</th></tr>
+<tr><td>150–250</td><td class="n">3844</td><td class="n">297</td><td class="n">2.7</td></tr>
+<tr><td>250–400</td><td class="n">549</td><td class="n">50</td><td class="n">0.46</td></tr>
+<tr><td>400–∞</td><td class="n">183</td><td class="n">28</td><td class="good n">0.26</td></tr>
+</table>
+<div class="gal">
+<a href="plots/limit_modelindep.png"><img src="plots/limit_modelindep.png" alt="mi"><div class="cap">model-independent 95% CL σ_vis UL vs SR MET 빈</div></a>
+</div>
+
+<h2>Datacard 구조 (fresh 구현)</h2>
+<div class="card">
+SR MET 빈별 counting card. 배경 = B<sub>i</sub>·R·F (fixed), 시스템:
+<ul>
+<li><b>ABCD_R</b> lnN = 1.36 (서브셋 R 측정 ±36% — 지배적 배경 불확실성)</li>
+<li><b>ABCD_closure</b> lnN = 1.05</li>
+<li><b>lumi_2024</b> 1.6% · <b>CMS_pho_idtime</b> 3% (신호)</li>
+</ul>
+SR 관측 = Asimov(blind). <code>combine -M AsymptoticLimits --run blind</code>. 정본: <code>cards/make_cards.py</code>, <code>cards/run_limits.sh</code>. combine v10.5.0 (CMSSW_14_1_0_pre4).
+</div>
+
+<div class="note"><b>model-independent</b> 한계는 신호 MC가 전혀 필요 없다: SR 빈마다 신호=1 event 더미 → N<sub>BSM</sub> UL → σ<sub>vis</sub> = N<sub>UL</sub>/L. 고-MET 빈이 배경이 적어 가장 tight한 UL(0.26 fb)을 준다. GMSB 해석은 그 위의 얇은 층(<a href="06_results.html" style="color:#58a6ff">Part 6</a>).</div>
+
+<div class="pgnav"><a href="04_abcd.html">← 4 ABCD</a><a href="06_results.html">6 · 결과 &amp; 신호 전략 →</a></div>
+</body></html>

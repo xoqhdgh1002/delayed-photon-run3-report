@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<title>4 · 데이터주도 ABCD — Delayed Photon Run 3 2024</title>
+<link rel="stylesheet" href="report.css"></head><body>
+<nav class="crumb"><a href="index.html">대시보드</a><span class="sep">›</span>
+<a href="01_strategy.html">1 전략</a><span class="sep">·</span>
+<a href="02_samples.html">2 샘플/경로</a><span class="sep">·</span>
+<a href="03_timing.html">3 Timing</a><span class="sep">·</span>
+<a href="04_abcd.html" class="here">4 ABCD</a><span class="sep">·</span>
+<a href="05_limits.html">5 Limit</a><span class="sep">·</span>
+<a href="06_results.html">6 결과</a></nav>
+
+<h1>4 · 데이터주도 2D ABCD</h1>
+<div class="sub">배경을 데이터로 예측, SR은 blind. 배경 MC 0개.</div>
+
+<h2>방법</h2>
+<div class="card">
+2D 평면 = (photon seed time) × (PuppiMET). prompt SM 배경에서 시간과 MET이 무상관이면 SR을 사이드밴드로 예측한다:
+<ul>
+<li>A = prompt(time&lt;0.5 ns), low-MET(80&lt;MET&lt;150) — CR</li>
+<li>B = prompt, high-MET(MET&gt;150)</li>
+<li>D = delayed(time&gt;0.5 ns), low-MET</li>
+<li><b>C = SR = delayed, high-MET (blind)</b> → <code>C_pred = B·D/A</code>, 등가로 R≡D/A를 MET 빈별 B<sub>i</sub>에 적용</li>
+</ul>
+정본: <code>analysis/analyze.py</code>. 선택: γ pT&gt;225, EB, pixelSeed veto + electronVeto + sieie&lt;0.015.
+<div style="color:#8b949e;font-size:12px;margin-top:6px">참고: 명시적 lepton veto는 제거(γ가 자체적으로 slimmedElectron로도 재구성되어 자기-veto; pixel/electron veto가 이미 e→γ fake 제거). 작은 통계 때문에 minΔφ(jet,MET)도 생략(fake MET은 prompt → ABCD prompt 행에 머물러 C=B·D/A를 편향하지 않음).</div>
+</div>
+
+<h2>측정 (실 2024 데이터)</h2>
+<div class="gal">
+<a href="plots/abcd.png"><img src="plots/abcd.png" alt="abcd"><div class="cap">ABCD 평면 — 측정 yields (2024 데이터, R=D/A)</div></a>
+</div>
+<table>
+<tr><th>영역</th><th class="n">yield</th><th>의미</th></tr>
+<tr><td>A (prompt, low-MET)</td><td class="n">287</td><td>CR (정규화 기준)</td></tr>
+<tr><td>D (delayed, low-MET)</td><td class="n">8</td><td>delayed 비율 측정</td></tr>
+<tr><td><b>R = D/A</b></td><td class="n"><b>0.028 ± 0.010</b></td><td>지연광자 비율 (±36%)</td></tr>
+</table>
+<table>
+<tr><th>SR MET 빈 [GeV]</th><th class="n">B (prompt high-MET)</th><th class="n">SR pred = B·R</th><th class="n">C obs (blind)</th></tr>
+<tr><td>150–250</td><td class="n">42</td><td class="n">1.17</td><td class="n">0</td></tr>
+<tr><td>250–400</td><td class="n">6</td><td class="n">0.17</td><td class="n">0</td></tr>
+<tr><td>400–∞</td><td class="n">2</td><td class="n">0.06</td><td class="n">0</td></tr>
+</table>
+<div class="note">345 baseline γ. SR에서 관측된 delayed-high-MET 이벤트 <b>C_obs = 0</b> (예측 ~1.4와 일치) → <b>초과 없음</b>. R은 측정값이지만 D=8로 통계가 제한적(±36%) — 이 불확실성을 limit에서 정직히 전파한다(<a href="05_limits.html" style="color:#58a6ff">Part 5</a>).</div>
+
+<div class="pgnav"><a href="03_timing.html">← 3 Timing</a><a href="05_limits.html">5 · Datacard &amp; Limit →</a></div>
+</body></html>
